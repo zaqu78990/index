@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TalentSphere UI (Clone)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    }
+
+    body {
+        background: #131313;
+        color: #ffffff;
+    }
+
+    #app {
+        display: flex;
+        min-height: 100vh;
+        background: #1e1e1e;
+    }
+
+    .hoverable:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+    
+    .shadow-panel {
+        background: #131313;
+        border-radius: 12px;
+        padding: 20px;
+    }
+
+    .sidebar {
+        width: 260px;
+        background: #131313;
+        color: white;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .logo-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 25px;
+        font-weight: 700;
+        font-size: 20px;
+    }
+
+    .menu {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .menu-item {
+        padding: 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        opacity: 0.8;
+        transition: background-color 0.2s, opacity 0.2s;
+        font-size: 14px;
+    }
+
+    .menu-item:hover,
+    .menu-item.active {
+        background: #252525;
+        opacity: 1;
+    }
+
+    .bottom-links {
+        margin-top: auto;
+        padding-top: 20px;
+        border-top: 1px solid #252525;
+        opacity: 0.8;
+        cursor: pointer;
+        font-size: 14px;
+    }
+    
+    .link-group {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    .link-group span {
+        padding: 5px 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .mobile-header {
+        display: none;
+        padding: 15px;
+        background: #131313;
+        color: white;
+        align-items: center;
+        gap: 10px;
+        position: fixed;
+        width: 100%;
+        z-index: 10;
+    }
+    .burger-btn {
+        font-size: 26px;
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+    }
+    .burger-close {
+        display: block; 
+        background: none;
+        border: none;
+        color: white;
+        font-size: 30px;
+        margin-left: auto;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    
+    .burger-close:hover {
+        transform: scale(1.1);
+    }
+
+    .main {
+        flex: 1;
+        padding: 25px;
+    }
+
+    .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .search-container {
+        width: 60%;
+        position: relative;
+    }
+
+    .search {
+        width: 100%;
+        padding: 12px 15px 12px 40px;
+        border-radius: 10px;
+        border: none;
+        background: #252525;
+        color: white;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+    
+    .search:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px #8fff41;
+    }
+
+    .search-icon {
+        position: absolute;
+        top: 50%;
+        left: 15px;
+        transform: translateY(-50%);
+        color: #888;
+        font-size: 16px;
+    }
+
+    .top-icons {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 20px;
+    }
+
+    .icon {
+        cursor: pointer;
+        position: relative;
+        padding: 5px;
+        transition: color 0.2s;
+    }
+    
+    .icon:hover {
+        color: #8fff41;
+    }
+
+    .dot {
+        position: absolute;
+        top: 0px;
+        right: 0px;
+        width: 8px;
+        height: 8px;
+        background: red;
+        border-radius: 50%;
+    }
+
+    .avatar-group .ava {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: border-color 0.2s;
+    }
+    
+    .avatar-group .ava:hover {
+        border-color: #8fff41;
+    }
+
+    .dropdown {
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        background: #252525;
+        padding: 10px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        display: none;
+        z-index: 5;
+        min-width: 150px;
+    }
+    
+    .dropdown p {
+        padding: 8px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+    
+    .dropdown p:hover {
+        background: #333;
+    }
+
+    .section-title {
+        font-size: 18px;
+        margin-bottom: 20px;
+        font-weight: 500;
+        color: #aaa;
+    }
+    
+    .project-row {
+        display: flex;
+        gap: 20px;
+    }
+    
+    .project-card {
+        background: #252525;
+        border-radius: 12px;
+        padding: 10px;
+        width: 170px;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+    
+    .project-card img {
+        width: 100%;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 8px;
+    }
+    
+    .project-card p {
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    .project-card .card-info {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        color: #888;
+        margin-top: 5px;
+    }
+
+    .ai-preview {
+        margin-top: 30px;
+        background: #252525;
+        border-radius: 14px;
+        padding: 15px;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        transition: 0.3s;
+    }
+    
+    .ai-video-thumbnail { 
+        width: 80px;
+        height: 80px;
+        border-radius: 10px; 
+        object-fit: cover;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .ai-video-thumbnail::after { 
+        content: '\f04b'; 
+        font-family: "Font Awesome 5 Free"; 
+        font-weight: 900;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 24px;
+        pointer-events: none; 
+    }
+
+    .ai-text h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 2px;
+    }
+    
+    .ai-text p {
+        font-size: 12px;
+        color: #aaa;
+        margin-bottom: 8px;
+    }
+    
+    .green-btn {
+        background: #8fff41;
+        color: black;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+    
+    .green-btn:hover {
+        background: #7ee039;
+    }
+    
+    .filters-row {
+        margin-top: 30px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        background: #252525;
+        color: white;
+        border: 1px solid #444;
+        padding: 8px 15px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    .filter-btn:hover {
+        background: #333;
+        border-color: #8fff41;
+    }
+
+    .apply-btn {
+        background: #8fff41;
+        color: black;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+    
+    .apply-btn:hover {
+        background: #7ee039;
+    }
+
+    .progress-block {
+        margin-top: 20px;
+        background: #252525;
+        padding: 15px 20px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .progress-label {
+        font-weight: 600;
+        font-size: 14px;
+    }
+    
+    .progress-bar {
+        flex: 1;
+        height: 10px;
+        background: #444;
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: #8fff41;
+        width: 0%; 
+        transition: width 1s ease-out; 
+        border-radius: 10px;
+    }
+    
+    .progress-bar.animate .progress-fill {
+        width: var(--progress-width, 0%); 
+    }
+
+    .plus-btn {
+        background: #131313;
+        color: white;
+        border: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 20px;
+        font-weight: 300;
+        line-height: 1;
+        transition: transform 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    }
+    
+    .plus-btn.active {
+        transform: rotate(45deg);
+    }
+
+    .create-project-wrapper {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.4s ease-out, margin-top 0.4s ease-out;
+        overflow: hidden;
+    }
+    
+    .create-project-wrapper.open {
+        grid-template-rows: 1fr;
+        margin-top: 20px;
+    }
+    
+    .create-project-content {
+        min-height: 0;
+    }
+
+    .create-project {
+        background: #252525;
+        padding: 30px 25px;
+        border-radius: 16px;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .create-project h3 {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    .duolingo-owl {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 10px;
+        background-color: #8fff41;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        color: #131313;
+        font-weight: 900;
+        text-shadow: 0 1px 1px rgba(0,0,0,0.2);
+    }
+
+    .btn-row {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    .cancel-btn {
+        background: #444;
+        color: white;
+        border: none;
+        padding: 8px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+    
+    .cancel-btn:hover {
+        background: #555;
+    }
+
+    .xp-panel {
+        width: 250px;
+        background: #131313;
+        padding: 20px;
+        color: white;
+    }
+
+    .xp-box {
+        background: #252525;
+        padding: 15px;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .xp-box p {
+        font-size: 14px;
+    }
+
+    .level {
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        background: #333;
+        text-align: center;
+        transition: 0.2s;
+    }
+    
+    .level:hover {
+        background: #444;
+    }
+
+    .orange {
+        background: #ff9c2d;
+        color: black;
+    }
+
+    .purple {
+        background: #b57aff;
+        color: black;
+    }
+
+    .fa-solid {
+        margin-right: 100px;
+    }
+
+    @media(max-width:1100px) {
+        .xp-panel {
+            width: 200px;
+            padding: 15px;
+        }
+    }
+
+    @media(max-width:900px) {
+        .sidebar {
+            position: fixed;
+            left: -300px;
+            top: 0;
+            height: 100%;
+            z-index: 100;
+            transition: left 0.3s ease-in-out;
+        }
+
+        .burger-close {
+            display: block;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 30px;
+            margin-left: auto;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .burger-close:hover {
+            transform: scale(1.1);
+        }
+
+        .mobile-header {
+            display: flex;
+        }
+
+        .main {
+            padding-top: 70px;
+        }
+
+        .xp-panel {
+            display: none;
+        }
+
+        #sidebar.open {
+            left: 0;
+        }
+        
+        .project-row {
+            flex-wrap: wrap;
+        }
+    }
+</style>
+<body>
+<div id="app">
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-row">
+            <span class="logo-text">TalentSphere</span>
+            <button id="burgerClose" class="burger-close"><i class="fa-solid fa-x"></i></button>
+        </div>
+        <ul class="menu">
+            <li class="menu-item active">Все проекты</li>
+            <li class="menu-item">Разработка</li>
+            <li class="menu-item">Дизайн</li>
+            <li class="menu-item">Маркетинг</li>
+            <li class="menu-item">Управление</li>
+        </ul>
+        <div class="bottom-links">
+            <div class="link-group">
+                <span class="link"><i class="fa-solid fa-house"></i> Upwork</span>
+                <span class="link"><i class="fa-solid fa-circle-play"></i> Upwork</span>
+            </div>
+        </div>
+    </aside>
+
+    <header class="mobile-header">
+        <button id="burger" class="burger-btn">☰</button>
+        <span class="mobile-title">TalentSphere</span>
+    </header>
+
+    <main class="main">
+        <div class="topbar">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" placeholder="Поиск проектов" class="search" />
+            </div>
+            <div class="top-icons">
+                <div class="notif icon" id="notifBtn" title="Уведомления">
+                    <i class="fas fa-bell"></i>
+                    <span class="dot"></span>
+                </div>
+                <div class="messages icon" title="Сообщения">
+                    <i class="fas fa-comment-dots"></i>
+                </div>
+                <div class="avatar-group">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqri8vUgnz0kJPbfhU0ChCE3qSwso2h3QIqw&s" class="ava" id="avatarBtn" title="Профиль" />
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" id="notifDropdown">
+            <p>Уведомления пусты</p>
+        </div>
+
+        <div class="dropdown" id="avatarDropdown">
+            <p>Профиль</p>
+            <p>Настройки</p>
+            <p>Выйти</p>
+        </div>
+        
+        <div id="section-a2">
+            <h2 class="section-title">A2: YouTube-лента рекомендаций</h2>
+            <div class="project-row">
+                <div class="project-card hoverable">
+                    <img src="https://project-seo.net/wp-content/uploads/2022/01/blog-i-seo.jpg" />
+                    <p>Ваш идеальный проект</p>
+                    <div class="card-info">
+                        <span>10:10 pm</span> | <span>Навбаиы</span>
+                    </div>
+                </div>
+                <div class="project-card hoverable">
+                    <img src="https://ifdalivestorage.blob.core.windows.net/user-uploads/118944/280800/00000000-0000-0000-0000-000000000000/01_ifda_opera_gx_4.jpg" />
+                    <p>Ваш идеальный проект</p>
+                    <div class="card-info">
+                        <span>18:37 pm</span> | <span>Навбаиы</span>
+                    </div>
+                </div>
+                <div class="project-card hoverable">
+                    <img src="https://lifehacker.ru/wp-content/uploads/2015/10/ArrowsCraft-2.jpg" />
+                    <p>Ваш идеальный проект</p>
+                    <div class="card-info">
+                        <span>17:59 pm</span> | <span>Навбаиы</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="section-b2">
+            <h2 class="section-title" style="margin-top: 30px;">B2: AI-видео превью: "Ваш идеальный проект"</h2>
+            <div class="ai-preview hoverable">
+                <img src="https://melissaambrosini.com/wp-content/uploads/2024/04/Matthew-Hussey-1.png" class="ai-video-thumbnail" />
+                <div class="ai-text">
+                    <h3>AI-видео превью</h3>
+                    <p>Нейтра прод-лог квшввс 1759</p>
+                    <button class="green-btn">Отзывы</button>
+                </div>
+            </div>
+
+            <div class="filters-row">
+                <button class="filter-btn">Все проекты <i class="fas fa-chevron-down" style="font-size: 10px;"></i></button>
+                <button class="filter-btn">Сумтатты <i class="fas fa-chevron-down" style="font-size: 10px;"></i></button>
+                <button class="filter-btn">Сантехты <i class="fas fa-chevron-down" style="font-size: 10px;"></i></button>
+                <button class="filter-btn">Умпомления <i class="fas fa-chevron-down" style="font-size: 10px;"></i></button>
+                <button class="apply-btn">Применить</button>
+            </div>
+            
+            <div class="progress-block">
+                <div class="progress-label">Прогресс: <span id="progressText">75%</span></div>
+                <div class="progress-bar" id="progressBar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <button class="plus-btn" id="progressPlus">+</button>
+            </div>
+        </div>
+        
+        <div class="create-project-wrapper" id="section-c2-wrapper">
+            <div class="create-project-content">
+                <h2 class="section-title" style="margin-top: 30px; margin-bottom: 0;">C2: Upwork-style фильтры + прогресс-бар Duolingo</h2>
+                <div class="create-project shadow-panel">
+                    <h3>Создать проект</h3>
+                    <img class="img" src="https://avatars.githubusercontent.com/u/908687?s=200&v=4" alt="">
+                    <p>Drag-and-drop для навыков</p>
+                    <div class="btn-row">
+                        <button class="green-btn">Создать проект</button>
+                        <button class="cancel-btn">Отмена</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <aside class="xp-panel">
+        <div class="xp-box">
+            <p>Стрики: 5</p>
+            <p>XP: 250</p>
+            <div class="level">Дейдья: Новичок</div>
+            <div class="level orange">Дейдья: Новичок</div>
+            <div class="level purple">Duolingo: Эксперт</div>
+        </div>
+    </aside>
+</div>
+<script>
+    const burger = document.getElementById('burger');
+    const burgerClose = document.getElementById('burgerClose');
+    const sidebar = document.getElementById('sidebar');
+    const notifBtn = document.getElementById('notifBtn');
+    const notifDropdown = document.getElementById('notifDropdown');
+    const avatarBtn = document.getElementById('avatarBtn');
+    const avatarDropdown = document.getElementById('avatarDropdown');
+    const progressPlus = document.getElementById('progressPlus');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar'); 
+    const sectionC2Wrapper = document.getElementById('section-c2-wrapper');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    burger.onclick = () => sidebar.classList.add('open');
+    burgerClose.onclick = () => sidebar.classList.remove('open');
+
+    function toggleDropdown(button, dropdown) {
+        const otherDropdown = (dropdown === notifDropdown) ? avatarDropdown : notifDropdown;
+        if (otherDropdown.style.display === 'block') {
+            otherDropdown.style.display = 'none';
+        }
+
+        dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    }
+
+    notifBtn.onclick = () => toggleDropdown(notifBtn, notifDropdown);
+    avatarBtn.onclick = () => toggleDropdown(avatarBtn, avatarDropdown);
+
+    document.addEventListener('click', (e) => {
+        if (!notifBtn.contains(e.target) && !notifDropdown.contains(e.target)) {
+            notifDropdown.style.display = 'none';
+        }
+        if (!avatarBtn.contains(e.target) && !avatarDropdown.contains(e.target)) {
+            avatarDropdown.style.display = 'none';
+        }
+    });
+
+    progressPlus.onclick = () => {
+        sectionC2Wrapper.classList.toggle('open');
+        progressPlus.classList.toggle('active');
+    };
+    
+    window.onload = () => {
+        const initialProgress = 75; 
+        progressBar.style.setProperty('--progress-width', initialProgress + '%');
+        progressBar.classList.add('animate');
+        progressText.innerText = initialProgress + '%'; 
+    };
+</script>
+</body>
+</html>
